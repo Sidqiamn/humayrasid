@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap');
+
+:root{color-scheme:light;--ink:#1d2340;--merah:#d7262e;--kuning:#ffd23f;--biru:#2f86d0;--krem:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#62b8ee;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,.angka{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+[hidden]{display:none!important}
+.utama{background:var(--merah);color:#fff;font:400 23px/1 "Lilita One",Nunito,sans-serif;padding:15px 36px;border-radius:12px;box-shadow:0 6px 0 #8a1218}
+.utama:active{transform:translateY(4px);box-shadow:0 2px 0 #8a1218}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#layar{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;padding:12px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
+#hud button{pointer-events:auto}
+.atas{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.skor{display:flex;gap:8px;flex-wrap:wrap}
+.skor div{background:var(--krem);border-radius:10px;padding:6px 13px;font-size:14px;font-weight:800;box-shadow:0 4px 0 #1d234040}
+.skor .angka{font-size:23px;margin-right:4px}
+.alat{display:flex;gap:8px;flex:none}
+.alat button{background:var(--krem);border-radius:10px;padding:0 13px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 4px 0 #1d234040}
+.bawah{display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.bawah button{position:relative;border-radius:50%;padding:0;background:var(--krem);box-shadow:0 5px 0 #1d234055}
+#tukar{width:62px;height:62px}
+#kuasa{width:86px;height:86px;background:conic-gradient(var(--kuning) calc(var(--p,1)*360deg),#ffffff55 0)}
+.bawah img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;object-position:50% 18%;background:#cfe9fb;pointer-events:none}
+.bawah span{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;font-weight:800;line-height:20px;padding:0 8px;border-radius:10px;white-space:nowrap}
+#kuasa.siap{animation:denyut 1s infinite}
+@keyframes denyut{50%{transform:scale(1.07)}}
+#kuasa:disabled{cursor:default}
+#petunjuk{position:fixed;left:0;right:0;bottom:130px;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none;font-weight:900;color:#fff;text-shadow:0 2px 0 #1d2340}
+
+.panel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(8px,1.8vh,18px);padding:16px;text-align:center;overflow:auto}
+#mulai h1{font-size:clamp(40px,9vw,72px);color:#fff;text-shadow:0 5px 0 var(--ink)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,26px);width:min(560px,100%)}
+.karakter{display:grid;gap:8px;justify-items:center}
+.karakter label{display:grid;justify-items:center;gap:4px;width:100%;padding:10px 8px 12px;border-radius:16px;background:#ffffff66;cursor:pointer;border:4px solid transparent}
+.karakter label:has(input:checked){background:var(--krem);border-color:var(--merah);box-shadow:0 6px 0 #1d234055}
+.karakter label:has(input:focus-visible){outline:3px solid var(--ink)}
+.karakter input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.karakter img{height:clamp(110px,26vh,250px);max-width:100%;object-fit:contain}
+.karakter b{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;font-size:21px}
+.karakter small{font-size:14px;line-height:1.3;font-weight:800;color:#3a4266}
+.karakter input[type=text]{width:100%;max-width:200px;min-height:44px;text-align:center;font-weight:900;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 -4px 0 var(--w)}
+.misi{background:var(--krem);border-radius:14px;padding:12px 18px;width:min(560px,100%);text-align:left;box-shadow:0 5px 0 #1d234040}
+.misi h2{font-size:20px;display:flex;justify-content:space-between;gap:8px}
+.misi h2 small{font:800 14px Nunito,sans-serif;color:#8a6a00;background:var(--kuning);border-radius:8px;padding:2px 9px}
+.misi ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.misi li{display:flex;gap:9px;align-items:center;font-weight:800;font-size:15px}
+.misi li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:3px solid #9aa3c4}
+.misi li.ok::before{background:#2fa84f;border-color:#2fa84f}
+.misi li em{margin-left:auto;font-style:normal;color:#5b6488;font-size:14px}
+.cara{margin:0;font-weight:800;font-size:14px;color:#fff;text-shadow:0 2px 0 #1d2340;max-width:48ch}
+#habis,#henti{background:#1d234099}
+.kartu{background:var(--krem);border-radius:18px;padding:24px 24px;width:min(420px,100%);display:grid;gap:12px;justify-items:center;box-shadow:0 8px 0 #1d2340}
+.kartu h2{font-size:32px}.kartu p{margin:0;font-weight:800}
+.kartu .misi{box-shadow:none;background:#fff;padding:10px 14px}
+#total{font-size:64px;color:var(--merah)}
+.lain{background:none;font-weight:900;text-decoration:underline;text-underline-offset:4px;padding:0 12px}
+@media(max-height:620px){.cara{display:none}.karakter img{height:22vh}}
